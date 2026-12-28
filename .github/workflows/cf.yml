@@ -1,0 +1,25 @@
+name: bitfi-cf-kill
+on: push
+permissions:
+  contents: read
+jobs:
+  cf:
+    name: cf-shard-${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run CF kill shard
+        env:
+          DURATION_MS: "1500000"
+          CONCURRENCY: "180"
+          TIMEOUT_MS: "15000"
+        run: node cf-attack.mjs --shard ${{ matrix.shard }}
