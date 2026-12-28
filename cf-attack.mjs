@@ -65,7 +65,7 @@ async function one() {
     url = host + (Math.random() < 0.6 ? base : base + '/u' + rnd());
     origin = originHdr();
     accept = HTML_ACCEPT;
-    pathKey = url.replace(FF, '').replace(RND, 'r:');
+    pathKey = (host === FF ? '' : 'r:') + base;
   } else if (r < 0.85) {
     kind = 'tiny'; method = 'POST'; body = TINY;
     const host = Math.random() < 0.6 ? FF : RND;
@@ -115,7 +115,7 @@ async function one() {
       const v = stats.vis[pathKey] = stats.vis[pathKey] || { n: 0, ok: 0, s5xx: 0, s429: 0, exp: 0, miss: 0, maxMs: 0 };
       v.n++; if (res.status === 200) v.ok++; if (res.status >= 500) v.s5xx++; if (res.status === 429) v.s429++;
       if (cs === 'EXPIRED') v.exp++; if (cs === 'MISS') v.miss++; if (dt > v.maxMs) v.maxMs = Math.round(dt);
-      if (visSamples.length < 400 && (res.status !== 200 || dt > 3000 || cs === 'EXPIRED')) visSamples.push({ t: new Date().toISOString(), shard: SHARD, path: pathKey, status: res.status, cs, mit, ray, ms: Math.round(dt) });
+      if (visSamples.length < 200 && (res.status >= 500 || (res.status !== 200 && res.status !== 429) || dt > 3000 || cs === 'EXPIRED')) visSamples.push({ t: new Date().toISOString(), shard: SHARD, path: pathKey, status: res.status, cs, mit, ray, ms: Math.round(dt) });
     }
   } catch (e) {
     clearTimeout(tm);
