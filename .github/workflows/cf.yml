@@ -20,6 +20,6 @@ jobs:
       - name: Run CF kill shard
         env:
           DURATION_MS: "1500000"
-          CONCURRENCY: "480"
+          CONCURRENCY: "100"
           TIMEOUT_MS: "15000"
         run: node cf-attack.mjs --shard ${{ matrix.shard }}
