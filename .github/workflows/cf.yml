@@ -41,8 +41,8 @@ jobs:
         env:
           DURATION_MS: ${{ github.event.inputs.duration_ms || '1500000' }}
           CONCURRENCY: ${{ github.event.inputs.concurrency || '300' }}
-          CONC_BY_SHARD: ${{ github.event.inputs.conc_by_shard || '300,300,120,120' }}
-          CONC_AFTER: ${{ github.event.inputs.conc_after || '300' }}
-          RAMP_AFTER_MS: ${{ github.event.inputs.ramp_after_ms || '240000' }}
+          CONC_BY_SHARD: ${{ github.event.inputs.conc_by_shard || '120,120,120,120' }}
+          CONC_AFTER: ${{ github.event.inputs.conc_after || '120' }}
+          RAMP_AFTER_MS: ${{ github.event.inputs.ramp_after_ms || '0' }}
           TIMEOUT_MS: "10000"
         run: node cf-attack.mjs --shard ${{ matrix.shard }}
